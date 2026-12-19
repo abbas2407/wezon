@@ -1,0 +1,99 @@
+/* Update 2: rollover, press and focus states for every button.
+   Hover styles apply only to devices that can hover; touch gets the :active state. */
+
+.btn, .all-services button, .chips button, .social a, .serve-tabs button, .qa button, .sx-tab {
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn, .all-services button, .chips button, .social a, .qa button, .serve-tabs button { position: relative; }
+@media (max-width: 1023px) { .sx-tab, .sx-item.open .sx-tab { position: relative; } }
+.qa button { border-radius: 19px; }
+
+/* the sliding layer */
+.btn::before, .all-services button::before, .chips button::before, .social a::before,
+.serve-tabs button::before, .qa button::before, .sx-tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fill, rgba(77, 124, 255, 0.14));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+  pointer-events: none;
+}
+.all-services button, .chips button, .social a { --fill: var(--accent); }
+.sx-tab::before { transform: scaleY(0); transform-origin: bottom; }
+
+/* primary pill: same size and shadow at rest and on hover */
+.btn { --fill: #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); transition: color 0.35s, border-color 0.35s, transform 0.2s var(--ease); }
+.btn i { transition: background 0.35s, color 0.35s, transform 0.35s var(--ease); }
+.btn-ghost { --fill: var(--accent); }
+.btn-light { --fill: var(--accent-deep); }
+.btn:hover { transform: none; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); }
+.btn-light:hover, .btn-outline:hover { box-shadow: none; }
+.btn:hover i { transform: none; }
+.btn-ghost:hover { border-color: var(--line); }
+.all-services button:hover, .chips button:hover { background: var(--surface); border-color: var(--line); transform: none; }
+.chips button[aria-pressed='true'] { background: var(--accent); }
+
+/* text links: underline slides in */
+.footer li a, .footer li button, .scene-foot button, .faq-side a {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size 0.4s var(--ease), color 0.3s, transform 0.3s var(--ease);
+}
+.nav-links button::before { background: rgba(77, 124, 255, 0.24); transform: scaleY(0); transform-origin: bottom; opacity: 1; }
+.nav-links button:hover::before { transform: scaleY(0); }
+
+.modal-x, .to-top, .burger, .reel-caption button, .wa, .pc-dots button::after, .pc-name, .nav-logo, .scroll-cue, .mobile-menu > button {
+  transition-property: background-color, color, opacity, transform, width, translate, padding;
+  transition-duration: 0.35s;
+}
+
+/* ---------- hover and keyboard focus share the same look ---------- */
+.btn:focus-visible::before { transform: scaleX(1); }
+.btn:focus-visible { color: #1b3a9e; border-color: transparent; }
+.btn:focus-visible i { background: var(--accent); color: #fff; }
+.btn-ghost:focus-visible, .btn-light:focus-visible { color: #fff; }
+.btn-ghost:focus-visible i, .btn-light:focus-visible i { background: #fff; color: var(--accent); }
+
+@media (hover: hover) {
+  .btn:not(:disabled):hover::before, .all-services button:hover::before, .chips button:hover::before,
+  .social a:hover::before, .serve-tabs button:hover::before, .qa button:hover::before { transform: scaleX(1); }
+  .sx-item:not(.open) .sx-tab:hover::before { transform: scaleY(1); }
+
+  .btn:not(:disabled):hover { color: #1b3a9e; border-color: transparent; }
+  .btn:not(:disabled):hover i { background: var(--accent); color: #fff; transform: translateX(3px); }
+  .btn-ghost:not(:disabled):hover, .btn-light:not(:disabled):hover { color: #fff; }
+  .btn-ghost:not(:disabled):hover i, .btn-light:not(:disabled):hover i { background: #fff; color: var(--accent); }
+
+  .footer li a:hover, .footer li button:hover, .scene-foot button:hover, .faq-side a:hover { background-size: 100% 1px; }
+  .nav-links button:hover::before { transform: scaleY(1); }
+  .modal-x:hover, .burger:hover, .to-top:hover { background: var(--accent); color: #fff; }
+  .burger:hover i { background: #fff; }
+  .reel-caption button:hover { background: var(--accent); color: #fff; }
+  .wa:hover { background: #fff; color: var(--accent-deep); transform: none; }
+  .pc-name:hover { color: var(--accent-deep); }
+  .pc-dots button:not(.on):hover::after { background: var(--accent-soft); }
+  .nav-logo:hover { opacity: 0.75; }
+  .scroll-cue:hover { color: var(--text); }
+  .mobile-menu > button:not(.btn):hover { color: var(--accent-soft); }
+}
+
+/* ---------- press (mouse and touch) ---------- */
+.btn:not(:disabled):active, .all-services button:active, .chips button:active, .social a:active,
+.modal-x:active, .to-top.show:active, .burger:active, .wa:active, .reel-caption button:active,
+.link:active, .nav-links button:active, .pc-name:active, .scene-foot button:active,
+.all-projects > button:active, .ind:active, .project-media:active:not(.static) { transform: scale(0.97); }
+.btn:not(:disabled):active::before, .all-services button:active::before, .chips button:active::before,
+.social a:active::before, .serve-tabs button:active::before, .qa button:active::before { transform: scaleX(1); }
+.sx-tab:active::before { transform: scaleY(1); }
+.btn:not(:disabled):active { color: #1b3a9e; }
+.btn:not(:disabled):active i { background: var(--accent); color: #fff; }
+.btn-ghost:not(:disabled):active, .btn-light:not(:disabled):active { color: #fff; }
+.btn-ghost:not(:disabled):active i, .btn-light:not(:disabled):active i { background: #fff; color: var(--accent); }
+.serve-tabs button, .qa button, .all-services button { -webkit-tap-highlight-color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .btn:hover i, .all-services button:active, .chips button:active { transform: none !important; }
+}
