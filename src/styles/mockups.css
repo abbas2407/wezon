@@ -91,26 +91,6 @@
 .t5 .art i:nth-child(2) { width: 30%; height: 88%; left: 52%; bottom: 0; opacity: 0.6; }
 
 /* project compositions */
-.pv { position: absolute; inset: 0; }
-.pv-dashboard { background: linear-gradient(150deg, #1a2a66, #0b1028); }
-.pv-erp { background: linear-gradient(150deg, #20242f, #0c0d12); }
-.pv-shop { background: linear-gradient(150deg, #4a241b, #140c0a); }
-.pv-staff { background: linear-gradient(150deg, #2c4fc4, #101a3b); }
-.pv-booking { background: linear-gradient(150deg, #16213f, #0b0d14); }
-.pv-corporate { background: linear-gradient(150deg, #2a2a33, #0e0e12); }
-.pv > .mk { position: absolute; left: 9%; top: 17%; width: 76%; max-width: 560px; transition: transform 0.9s var(--ease); }
-.pv-side { position: absolute; right: 6%; bottom: -8%; width: 24%; transition: transform 0.9s var(--ease); }
-.pv-corporate .pv-side { width: 42%; bottom: -14%; }
-.pv-chip { position: absolute; right: 7%; bottom: 11%; padding: 10px 16px; border-radius: 14px; background: #fff; color: #111; font-size: 0.8rem; font-weight: 600; box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45); animation: bob 6s ease-in-out infinite; }
-.pv-trio { position: absolute; inset: 14% 6% auto; display: flex; gap: 4%; }
-.pv-trio > * { flex: 1; transition: transform 0.9s var(--ease); }
-.pv-trio > :nth-child(2) { margin-top: 36px; }
-.project-media:hover .pv > .mk { transform: translate(-6px, -10px) scale(1.04); }
-.project-media:hover .pv-side { transform: translateY(-22px) scale(1.04); }
-.project-media:hover .pv-trio > :nth-child(odd) { transform: translateY(-18px); }
-.project-media:hover .pv-trio > :nth-child(2) { transform: translateY(-34px); }
-.project-media.static { display: block; cursor: default; margin-block: 18px; height: 400px; }
-.all-projects .project-media.static { margin: 0 0 10px; height: 260px; cursor: pointer; }
 
 /* service visuals */
 .sx-vis.phones { display: flex; gap: 18px; align-items: flex-start; }

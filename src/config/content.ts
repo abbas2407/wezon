@@ -67,15 +67,105 @@ export const showcases = [
   },
 ]
 
-export type ProjectKind = 'dashboard' | 'erp' | 'shop' | 'staff' | 'booking' | 'corporate'
-
-export const projects: { kind: ProjectKind; title: string; category: string; text: string; services: string[] }[] = [
-  { kind: 'dashboard', title: 'Business Management Platform', category: 'Operations', text: 'One workspace for sales, stock, people and reporting, so teams stop copying figures between spreadsheets.', services: ['UI/UX Design', 'Web App Development'] },
-  { kind: 'erp', title: 'Enterprise ERP System', category: 'Manufacturing', text: 'Production planning, purchasing and inventory connected around a single source of truth.', services: ['ERP/CRM/HRMS Development', 'Automation Tools & Agents'] },
-  { kind: 'shop', title: 'E-commerce Experience', category: 'Retail', text: 'A fast storefront with a clear path from discovery to checkout on every screen.', services: ['Website Development', 'Performance Marketing'] },
-  { kind: 'staff', title: 'Employee Management Application', category: 'Human Resources', text: 'Attendance, leave, approvals and payslips in every employee’s pocket.', services: ['Mobile App Development', 'ERP/CRM/HRMS Development'] },
-  { kind: 'booking', title: 'Customer Booking Platform', category: 'Hospitality', text: 'Self-service scheduling with automatic confirmations and reminders.', services: ['Web App Development', 'UI/UX Design'] },
-  { kind: 'corporate', title: 'Corporate Website', category: 'Professional Services', text: 'A confident company presence built to explain the business and generate enquiries.', services: ['Website Development', 'Graphic Design & Packaging'] },
+/** Delivered projects. Video and poster are public/work/<slug>.mp4 and .webp (16:9). */
+export const projects = [
+  {
+    slug: "fave",
+    title: "Fave – Shopify E-commerce Website",
+    category: "E-commerce",
+    url: "https://fave.biz/",
+    services: ["Website Development","UI/UX Design","Shopify Store"],
+    text: "A complete Shopify store, from layout design to launch, with conversion-focused, responsive shopping and simple store management.",
+    about: "Designed and developed a complete Shopify e-commerce website, from layout design to full implementation. Built a conversion-focused, responsive shopping experience with product listings, collections, product image setup, and streamlined store management.",
+    contributions: [
+      "UI/UX design and complete website development",
+      "Shopify store setup and product management",
+      "Product listings and collection structuring",
+      "WhatsApp integration and custom forms",
+      "Get a Quote functionality",
+      "Multilingual support for global audiences",
+      "Responsive design across all devices",
+      "Conversion-focused layouts and shopping experience",
+    ],
+  },
+  {
+    slug: "mhr-realty",
+    title: "MHR Realty – Real Estate Website",
+    category: "Real Estate",
+    url: "https://www.mhrrealty.in/",
+    services: ["Website Development","UI/UX Design","Brand Identity"],
+    text: "Brand identity and an animated, responsive website that showcases projects, builds trust and generates qualified leads.",
+    about: "Developed a premium digital presence for MHR Realty, combining brand identity and website design to establish a professional real estate brand. Planned and designed an animated, responsive website experience focused on showcasing projects, building trust, and generating qualified leads.",
+    contributions: [
+      "Brand identity and visual branding",
+      "Website UI/UX design and layout planning",
+      "Responsive website design",
+      "Animated layouts and interactive elements",
+      "Lead-generation landing page design",
+      "Custom forms integration",
+      "Conversion-focused user journeys",
+      "Strategic CTA placement for lead generation",
+    ],
+  },
+  {
+    slug: "coronet-foods",
+    title: "Coronet Foods – Corporate Website & Digital Branding",
+    category: "Food Brand",
+    url: "https://coronetfoods.in/",
+    services: ["Website Development","Digital Branding","SEO"],
+    text: "Brand identity, website development and online visibility, with integrated enquiry features and SEO foundations.",
+    about: "Built a professional digital presence for Coronet Foods, focusing on brand identity, website development, and online visibility. Designed, developed, and deployed the website with integrated communication features and SEO foundations to strengthen the brand’s digital reach.",
+    contributions: [
+      "Brand identity and digital branding",
+      "Website UI/UX design",
+      "Complete website development",
+      "Website deployment and launch",
+      "Search Engine Optimization (SEO)",
+      "WhatsApp integration for direct enquiries",
+      "Responsive design across devices",
+    ],
+  },
+  {
+    slug: "cyberlink-hrms",
+    title: "Cyberlink HRMS – Complete HR Management Platform",
+    category: "Human Resources",
+    url: "https://hrms.cyberlink.co.in/",
+    services: ["ERP/CRM/HRMS Development","Web App Development","UI/UX Design"],
+    text: "A complete HRMS web application, built from concept to deployment, that simplifies HR operations and automates workflows.",
+    about: "Designed and developed a complete HRMS web application from concept to deployment, covering the entire product lifecycle. Built a comprehensive workforce management platform with a focus on simplifying HR operations, automating workflows, and improving employee and organizational management.",
+    contributions: [
+      "Complete product conceptualization and planning",
+      "End-to-end UI/UX design",
+      "Branding and visual identity",
+      "Website and web application development",
+      "Dashboard and admin panel design",
+      "HR module planning and implementation",
+      "Employee management workflows",
+      "Feature development and integrations",
+      "Database and application structure",
+      "Responsive interface development",
+      "Testing, optimization, and deployment",
+      "Complete project execution from start to finish",
+    ],
+  },
+  {
+    slug: "search-interiors",
+    title: "Search Interiors – Interior Designer Discovery Platform",
+    category: "Interior Design",
+    url: "https://searchinteriors.com/",
+    services: ["Web App Development","UI/UX Design","Platform Branding"],
+    text: "A platform that helps users discover and connect with interior designers, a unique concept in India’s interior design space.",
+    about: "Designed and developed a platform to help users discover and connect with interior designers, creating a streamlined experience for exploring interior design services. Positioned as a unique concept in India’s interior design discovery space.",
+    contributions: [
+      "UI/UX design and platform development",
+      "Interior designer discovery experience",
+      "User-friendly search and browsing interface",
+      "Designer listing and profile layouts",
+      "Responsive design across devices",
+      "Platform branding and visual identity",
+      "User-focused navigation and experience",
+    ],
+  },
 ]
 
 export const steps = [
@@ -85,12 +175,12 @@ export const steps = [
 ]
 
 export const industries = [
-  { id: 'health', title: 'Healthcare', text: 'Connected healthcare platforms, patient management systems and digital service experiences.' },
-  { id: 'retail', title: 'Retail & E-commerce', text: 'Modern commerce experiences, inventory systems and connected customer journeys.' },
-  { id: 'factory', title: 'Manufacturing', text: 'Operational systems, production workflows and intelligent business management.' },
-  { id: 'education', title: 'Education', text: 'Digital learning platforms, student management and connected education systems.' },
-  { id: 'hotel', title: 'Hospitality', text: 'Booking platforms, guest experiences and operational automation.' },
-  { id: 'services', title: 'Professional Services', text: 'Client portals, workflow automation and business management solutions.' },
+  { id: 'health', title: 'Healthcare', text: 'Connected healthcare platforms, patient management systems and digital service experiences.', before: 'Paper files and phone-call bookings', after: 'Connected records and online booking' },
+  { id: 'retail', title: 'Retail & E-commerce', text: 'Modern commerce experiences, inventory systems and connected customer journeys.', before: 'Stock tracked across spreadsheets', after: 'Orders and inventory in one view' },
+  { id: 'factory', title: 'Manufacturing', text: 'Operational systems, production workflows and intelligent business management.', before: 'Job cards and counts kept on paper', after: 'Production status on one dashboard' },
+  { id: 'education', title: 'Education', text: 'Digital learning platforms, student management and connected education systems.', before: 'Student records in scattered files', after: 'One platform for students and staff' },
+  { id: 'hotel', title: 'Hospitality', text: 'Booking platforms, guest experiences and operational automation.', before: 'Bookings handled by phone and chat', after: 'Reservations and requests in one place' },
+  { id: 'services', title: 'Professional Services', text: 'Client portals, workflow automation and business management solutions.', before: 'Client work tracked in group chats', after: 'A client portal with clear workflow' },
 ]
 
 export const engagement = [

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Pause, Play } from 'lucide-react'
+import { ArrowRight, Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import { gsap, reducedMotion, Reveal, scrollToId, SplitHeading } from '../lib/ui'
-import { Dashboard, PhoneUI, SiteUI } from './Mockups'
 
 // *asterisks* mark the phrases shown in blue
 const statement =
@@ -22,7 +21,18 @@ function highlightWords(text: string) {
 
 export default function AboutSection() {
   const root = useRef<HTMLElement>(null)
-  const [playing, setPlaying] = useState(true)
+  const film = useRef<HTMLVideoElement>(null)
+  const [playing, setPlaying] = useState(() => !reducedMotion())
+  const [muted, setMuted] = useState(true)
+
+  // the film only runs while it is on screen
+  useEffect(() => {
+    const v = film.current!
+    if (!playing) return v.pause()
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.25 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [playing])
 
   useEffect(() => {
     if (reducedMotion()) return
@@ -30,10 +40,6 @@ export default function AboutSection() {
       // words light up as the reader scrolls past them
       gsap.fromTo('.about-scrub span', { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.about-scrub', start: 'top 82%', end: 'bottom 52%', scrub: true } })
       gsap.fromTo('.reel', { scale: 0.9 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.reel', start: 'top bottom', end: 'top 25%', scrub: true } })
-      gsap.utils.toArray<HTMLElement>('.reel [data-depth]').forEach((el) => {
-        const d = Number(el.dataset.depth)
-        gsap.fromTo(el, { y: 50 * d }, { y: -50 * d, ease: 'none', scrollTrigger: { trigger: '.reel', start: 'top bottom', end: 'bottom top', scrub: true } })
-      })
     }, root)
     return () => ctx.revert()
   }, [])
@@ -51,16 +57,17 @@ export default function AboutSection() {
           </Reveal>
         </div>
         <Reveal kind="clip">
-          <div className={'reel' + (playing ? '' : ' paused')}>
-            <div className="reel-grid" aria-hidden="true" />
-            <div className="reel-a" data-depth="0.6" aria-hidden="true"><div className="float"><Dashboard /></div></div>
-            <div className="reel-b" data-depth="1.3" aria-hidden="true"><div className="float f2"><PhoneUI /></div></div>
-            <div className="reel-c" data-depth="1" aria-hidden="true"><div className="float f3"><SiteUI variant={0} /></div></div>
-            <div className="reel-caption">
-              <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause showcase motion' : 'Play showcase motion'}>
+          <div className="reel-wrap">
+            <div className="reel">
+              <video ref={film} src="/brand/film.mp4" poster="/brand/film.webp" muted={muted} loop playsInline preload="none" aria-label="we.zon brand film" />
+            </div>
+            <div className="reel-ctrl">
+              <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause brand film' : 'Play brand film'}>
                 {playing ? <Pause size={16} /> : <Play size={16} />}
               </button>
-              <span><b>Strategy · Design · Engineering</b><small>Interface showcase</small></span>
+              <button onClick={() => { setMuted((m) => !m); if (muted) setPlaying(true) }} aria-label={muted ? 'Turn sound on' : 'Turn sound off'}>
+                {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+              </button>
             </div>
           </div>
         </Reveal>

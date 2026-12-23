@@ -1,6 +1,5 @@
 /** Coded interface mockups (no stock or generated imagery). All names and figures are sample UI data. */
-import { Bell, Calendar, Check, Home, Search, ShoppingBag, User, Users } from 'lucide-react'
-import type { ProjectKind } from '../config/content'
+import { Bell, Calendar, Check, Home, User, Users } from 'lucide-react'
 
 const Bars = ({ values }: { values: number[] }) => (
   <div className="mk-bars">{values.map((v, i) => <i key={i} style={{ height: `${v}%`, animationDelay: `${i * 0.06}s` }} />)}</div>
@@ -61,19 +60,6 @@ export function Booking() {
   )
 }
 
-export function Shop() {
-  return (
-    <div className="mk mk-browser light">
-      <div className="mk-bar"><i /><i /><i /><span>store.yourbrand.com</span></div>
-      <div className="mk-shop">
-        <nav><b>atelier</b><span><Search size={11} /><ShoppingBag size={11} /></span></nav>
-        <div className="mk-banner"><strong>The new<br />season edit</strong><em>Shop now</em><i /></div>
-        <div className="mk-products">{['Lamp', 'Chair', 'Vase', 'Throw'].map((p, i) => <span key={p}><i className={`p${i}`} /><small>{p}</small></span>)}</div>
-      </div>
-    </div>
-  )
-}
-
 const sites = [
   { brandName: 'Northline', head: 'Engineering that holds up.', tone: 't0' },
   { brandName: 'Sage & Stone', head: 'Stay a little longer.', tone: 't1' },
@@ -82,8 +68,6 @@ const sites = [
   { brandName: 'Pulse Studio', head: 'Six weeks to stronger.', tone: 't4' },
   { brandName: 'Harbour & Co', head: 'Spaces worth keeping.', tone: 't5' },
 ]
-export const siteNames = sites.map((s) => s.brandName)
-
 export function SiteUI({ variant }: { variant: number }) {
   const s = sites[variant % sites.length]
   return (
@@ -100,15 +84,3 @@ export function SiteUI({ variant }: { variant: number }) {
   )
 }
 
-export function ProjectVisual({ kind }: { kind: ProjectKind }) {
-  return (
-    <div className={`pv pv-${kind}`} aria-hidden="true">
-      {kind === 'dashboard' && <><Dashboard title="Overview" /><div className="pv-chip">✓ Report generated</div></>}
-      {kind === 'erp' && <><Dashboard title="Production" /><div className="pv-side"><PhoneUI variant={1} /></div></>}
-      {kind === 'shop' && <><Shop /><div className="pv-side"><PhoneUI /></div></>}
-      {kind === 'staff' && <div className="pv-trio"><PhoneUI /><PhoneUI variant={1} /><PhoneUI /></div>}
-      {kind === 'booking' && <><Booking /><div className="pv-chip">New booking · Thu 11:00</div></>}
-      {kind === 'corporate' && <><SiteUI variant={2} /><div className="pv-side"><SiteUI variant={5} /></div></>}
-    </div>
-  )
-}

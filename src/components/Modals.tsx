@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { X, ArrowRight, Loader2, Mail, CheckCircle2, AlertCircle } from 'lucide-react'
+import { X, ArrowRight, ArrowUpRight, Loader2, Mail, CheckCircle2, AlertCircle } from 'lucide-react'
 import { brand } from '../config/brand'
 import { allServices, projects } from '../config/content'
-import { lockScroll, openContact, openModal, type ModalRequest } from '../lib/ui'
-import { ProjectVisual } from './Mockups'
+import { lockScroll, openContact, type ModalRequest } from '../lib/ui'
+import ProjectVideo from './ProjectVideo'
 
 type Fields = { name: string; email: string; phone: string; company: string; service: string; message: string }
 
@@ -103,7 +103,7 @@ const legal = {
     text: [
       'These are draft terms. Have them reviewed before publishing the site.',
       'Content on this website is for general information. Project scope, fees and timelines are agreed separately in writing.',
-      'Concept projects and interface mockups illustrate our approach and use sample data.',
+      'Interface mockups illustrate our approach and use sample data.',
       `Questions about these terms can be sent to ${brand.email}.`,
     ],
   },
@@ -127,7 +127,7 @@ export default function Modals() {
     d.scrollTop = 0
   }, [modal])
 
-  const wide = modal?.type === 'projects' || modal?.type === 'project'
+  const wide = modal?.type === 'project'
   return (
     <dialog ref={dialog} className={'modal' + (wide ? ' wide' : '')} data-lenis-prevent onClose={() => setModal(null)} onClick={(e) => e.target === dialog.current && setModal(null)} aria-label="Dialog">
       {modal && (
@@ -144,29 +144,19 @@ export default function Modals() {
             const p = projects[modal.index]
             return (
               <>
-                <p className="eyebrow">{p.category} · Concept project</p>
+                <p className="eyebrow">{p.category}</p>
                 <h2>{p.title}</h2>
-                <p>{p.text}</p>
-                <div className="project-media static"><ProjectVisual kind={p.kind} /></div>
-                <h4>Services</h4>
-                <ul className="chips">{p.services.map((s) => <li key={s}><span>{s}</span></li>)}</ul>
-                <button className="btn" onClick={() => openContact(p.services[0])}><span>Build something like this</span><i><ArrowRight size={14} /></i></button>
+                <p>{p.about}</p>
+                <ProjectVideo key={p.slug} slug={p.slug} title={p.title} controls />
+                <h4>Key contributions</h4>
+                <ul className="contrib">{p.contributions.map((s) => <li key={s}>{s}</li>)}</ul>
+                <div className="modal-actions">
+                  <a className="btn" href={p.url} target="_blank" rel="noopener noreferrer"><span>Visit website</span><i><ArrowUpRight size={14} /></i></a>
+                  <button className="link" onClick={() => openContact(p.services[0])}>Build something like this <ArrowRight size={14} /></button>
+                </div>
               </>
             )
           })()}
-          {modal.type === 'projects' && (
-            <>
-              <h2>All concept projects</h2>
-              <div className="all-projects">
-                {projects.map((p, i) => (
-                  <button key={p.title} onClick={() => openModal({ type: 'project', index: i })}>
-                    <div className="project-media static"><ProjectVisual kind={p.kind} /></div>
-                    <b>{p.title}</b><small>{p.category}</small>
-                  </button>
-                ))}
-              </div>
-            </>
-          )}
           {(modal.type === 'privacy' || modal.type === 'terms') && (
             <>
               <h2>{legal[modal.type].title}</h2>

@@ -21,7 +21,6 @@ import AboutSection from './components/AboutSection'
 import WhoWeServe from './components/WhoWeServe'
 import ServicesSection from './components/ServicesSection'
 import ProjectsSection from './components/ProjectsSection'
-import PortfolioGallery from './components/PortfolioGallery'
 import ProcessSection from './components/ProcessSection'
 import IndustriesSection from './components/IndustriesSection'
 import BrandStatement from './components/BrandStatement'
@@ -52,7 +51,6 @@ function App() {
         <WhoWeServe />
         <ServicesSection />
         <ProjectsSection />
-        <PortfolioGallery />
         <ProcessSection />
         <IndustriesSection />
         <BrandStatement />

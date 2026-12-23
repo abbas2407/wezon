@@ -45,7 +45,7 @@
 .nav-links button::before { background: rgba(77, 124, 255, 0.24); transform: scaleY(0); transform-origin: bottom; opacity: 1; }
 .nav-links button:hover::before { transform: scaleY(0); }
 
-.modal-x, .to-top, .burger, .reel-caption button, .wa, .pc-dots button::after, .pc-name, .nav-logo, .scroll-cue, .mobile-menu > button {
+.modal-x, .to-top, .burger, .reel-ctrl button, .wa, .pc-dots button::after, .pc-name, .nav-logo, .scroll-cue, .mobile-menu > button {
   transition-property: background-color, color, opacity, transform, width, translate, padding;
   transition-duration: 0.35s;
 }
@@ -71,7 +71,7 @@
   .nav-links button:hover::before { transform: scaleY(1); }
   .modal-x:hover, .burger:hover, .to-top:hover { background: var(--accent); color: #fff; }
   .burger:hover i { background: #fff; }
-  .reel-caption button:hover { background: var(--accent); color: #fff; }
+  .reel-ctrl button:hover { background: var(--accent); color: #fff; }
   .wa:hover { background: #fff; color: var(--accent-deep); transform: none; }
   .pc-name:hover { color: var(--accent-deep); }
   .pc-dots button:not(.on):hover::after { background: var(--accent-soft); }
@@ -82,9 +82,9 @@
 
 /* ---------- press (mouse and touch) ---------- */
 .btn:not(:disabled):active, .all-services button:active, .chips button:active, .social a:active,
-.modal-x:active, .to-top.show:active, .burger:active, .wa:active, .reel-caption button:active,
+.modal-x:active, .to-top.show:active, .burger:active, .wa:active, .reel-ctrl button:active,
 .link:active, .nav-links button:active, .pc-name:active, .scene-foot button:active,
-.all-projects > button:active, .ind:active, .project-media:active:not(.static) { transform: scale(0.97); }
+.ind:active, .project-media:active { transform: scale(0.97); }
 .btn:not(:disabled):active::before, .all-services button:active::before, .chips button:active::before,
 .social a:active::before, .serve-tabs button:active::before, .qa button:active::before { transform: scaleX(1); }
 .sx-tab:active::before { transform: scaleY(1); }

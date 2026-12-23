@@ -45,7 +45,6 @@ export function scrollToId(id: string) {
 export type ModalRequest =
   | { type: 'contact'; service?: string }
   | { type: 'project'; index: number }
-  | { type: 'projects' }
   | { type: 'privacy' }
   | { type: 'terms' }
 
