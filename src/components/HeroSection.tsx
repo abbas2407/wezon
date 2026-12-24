@@ -1,19 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Compass, Layers, Network, Globe, Smartphone, PenTool } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, ArrowUpRight, Network, Globe, Smartphone, PenTool } from 'lucide-react'
 import type { ParticleEngine } from '../lib/particleEngine'
 import { heroStates } from '../config/content'
 import { scrollToId, openContact } from '../lib/ui'
 
 const icons = [Network, Globe, Smartphone, PenTool]
-const AUTO_MS = 8000
-const IDLE_MS = 12000
+const AUTO_MS = 5000
 
-function ParticleController({ index, paused, onSelect }: { index: number; paused: boolean; onSelect: (i: number) => void }) {
+function ParticleController({ index, onSelect }: { index: number; onSelect: (i: number) => void }) {
   const Icon = icons[index]
   return (
     <div className="pc" role="group" aria-label="Particle composition">
       <button className="pc-name" data-cursor="Click" onClick={() => onSelect((index + 1) % heroStates.length)} aria-label={`${heroStates[index]}. Show next`}>
-        <span className={'pc-icon' + (paused ? ' is-paused' : '')} key={`${index}-${paused}`}>
+        <span className="pc-icon" key={`icon-${index}`}>
           <Icon size={14} />
         </span>
         <span className="pc-label" key={index}>{heroStates[index]}</span>
@@ -32,9 +31,7 @@ export default function HeroSection({ ready }: { ready: boolean }) {
   const anchor = useRef<HTMLDivElement>(null)
   const engine = useRef<ParticleEngine | null>(null)
   const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
   const [failed, setFailed] = useState(false)
-  const idle = useRef(0)
 
   useEffect(() => {
     if (!ready) return
@@ -59,20 +56,12 @@ export default function HeroSection({ ready }: { ready: boolean }) {
 
   useEffect(() => engine.current?.setState(index), [index])
 
+  // one timer per state, so every state (picked by hand or not) holds for the same 5 seconds
   useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const t = window.setTimeout(() => setIndex((i) => (i + 1) % heroStates.length), AUTO_MS)
     return () => clearTimeout(t)
-  }, [index, paused])
-
-  const interact = useCallback(() => {
-    setPaused(true)
-    clearTimeout(idle.current)
-    idle.current = window.setTimeout(() => setPaused(false), IDLE_MS)
-  }, [])
-  useEffect(() => () => clearTimeout(idle.current), [])
-
-  const select = (i: number) => { interact(); setIndex(i) }
+  }, [index])
 
   return (
     <section id="home" className={'hero' + (ready ? ' is-ready' : '')}>
@@ -80,7 +69,6 @@ export default function HeroSection({ ready }: { ready: boolean }) {
       <div className="hero-geo" aria-hidden="true"><i /><i /><i /></div>
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow hero-in" style={{ '--d': '.05s' } as React.CSSProperties}>Your digital growth partner</p>
           <h1 aria-label="Your next big idea deserves a digital reality.">
             {[['Your', 'next', 'big', 'idea'], ['deserves', 'a'], ['digital', 'reality.']].map((line, l) => (
               <span className={'hl' + (l === 2 ? ' accent' : '')} key={l} aria-hidden="true">
@@ -105,16 +93,12 @@ export default function HeroSection({ ready }: { ready: boolean }) {
               <span>Explore Our Work</span><i><ArrowUpRight size={14} /></i>
             </button>
           </div>
-          <ul className="trust hero-in" style={{ '--d': '.8s' } as React.CSSProperties}>
-            <li><Compass size={13} /> Strategy to Execution</li>
-            <li><Layers size={13} /> Built Around Your Business</li>
-          </ul>
         </div>
-        <div className="hero-visual" onPointerDown={interact} onPointerMove={interact}>
-          <div className="hero-anchor" ref={anchor} data-cursor="Click" onClick={() => select((index + 1) % heroStates.length)}>
+        <div className="hero-visual">
+          <div className="hero-anchor" ref={anchor} data-cursor="Click" onClick={() => setIndex((index + 1) % heroStates.length)}>
             {failed && <div className="hero-fallback">{heroStates[index]}</div>}
           </div>
-          <ParticleController index={index} paused={paused} onSelect={select} />
+          <ParticleController index={index} onSelect={setIndex} />
         </div>
       </div>
       <button className="scroll-cue" onClick={() => scrollToId('about')} aria-label="Scroll to About">

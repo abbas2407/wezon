@@ -10,7 +10,6 @@ import '@fontsource/figtree/600.css'
 import '@fontsource/jetbrains-mono/500.css'
 import './styles/base.css'
 import './styles/sections.css'
-import './styles/mockups.css'
 import './styles/responsive.css'
 import './styles/buttons.css'
 import './styles/effects.css'
@@ -49,7 +48,7 @@ function App() {
         <HeroSection ready={ready} />
         <AboutSection />
         <WhoWeServe />
-        <ServicesSection />
+        <ServicesSection ready={ready} />
         <ProjectsSection />
         <ProcessSection />
         <IndustriesSection />

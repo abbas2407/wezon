@@ -1,7 +1,5 @@
 @media (max-width: 1180px) {
   .nav-links button { padding-inline: 11px; font-size: 0.86rem; }
-  .sx-inner { width: calc(100vw - 48px - 228px); grid-template-columns: 1fr 1fr; gap: 24px; padding: 30px; }
-  .sx-copy h3 { font-size: 1.7rem; }
 }
 
 /* tablet and below: compact menu */
@@ -25,20 +23,6 @@
   .faq-side { position: static; }
 
   /* layered cards become a vertical accordion */
-  .sx { display: block; height: auto; }
-  .sx-item, .sx-item:first-child { display: block; margin: -14px 0 0; border-radius: 28px; box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.4); }
-  .sx-item:first-child { margin-top: 0; }
-  .sx-item:not(.open):hover { transform: none; }
-  .sx-tab, .sx-item.open .sx-tab { position: static; width: 100%; flex-direction: row; align-items: center; gap: 16px; padding: 22px 24px 30px; opacity: 1; pointer-events: auto; }
-  .sx-tab span { writing-mode: horizontal-tb; white-space: normal; }
-  .sx-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--ease), opacity 0.3s; }
-  .sx-item.open .sx-body { grid-template-rows: 1fr; }
-  .sx-inner { width: auto; height: auto; min-height: 0; overflow: hidden; grid-template-columns: 1fr; padding: 0 24px; gap: 40px; }
-  .sx-item.open .sx-inner { padding-bottom: 52px; }
-  .sx-item:not(.open) .sx-inner { height: 0; }
-  .sx-count { display: none; }
-  .sx-vis { width: 100%; max-width: 460px; justify-self: center; margin-block: 20px 14px; }
-  .sx-vis.phones { max-width: 380px; }
 
   .engage { grid-template-columns: 1fr 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -84,10 +68,8 @@
   .sc-layers .ui-card:nth-child(n) { margin: 0; }
   .sc-hub { height: 300px; }
   .sc-hub span { font-size: 0.74rem; padding: 7px 11px; }
-  .float-card { padding: 8px 11px; }
-  .fc2 { left: -6px; }
-  .fc1 { right: -6px; }
-  .all-services { flex-direction: column; gap: 8px; }
+  .footer .all-services { flex-direction: column; gap: 14px; }
+  .footer .all-services h2 { padding-top: 0; }
   .engage, .footer-grid, .form { grid-template-columns: 1fr; }
   .principle h3 button { grid-template-columns: 26px 1fr auto; gap: 0 10px; padding: 22px 8px; }
   .principle h3 { font-size: 1.6rem; }

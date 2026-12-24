@@ -67,7 +67,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
   if (gone) return null
   return (
     <div className={'preloader' + (leaving ? ' leave' : '')} aria-label="Loading" role="status">
-      <header><Wordmark /><span>{brand.tagline}</span><span>{brand.location}</span></header>
+      <header><Wordmark /></header>
       <canvas ref={canvas} width={320} height={320} />
       <footer><b>{String(pct).padStart(3, '0')}<sup>%</sup></b><i style={{ transform: `scaleX(${pct / 100})` }} /></footer>
     </div>

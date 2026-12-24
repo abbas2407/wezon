@@ -67,6 +67,16 @@ export const showcases = [
   },
 ]
 
+/** One gallery card per service we offer: the four showcases, then the rest of `allServices`. */
+export const serviceCards: { id: string; tab?: string; title: string; text: string; features?: string[]; cta: string; service: string }[] = [
+  ...showcases,
+  { id: 'uiux', title: 'UI/UX Design', text: 'Interfaces that feel right — grounded in product logic and technical constraints. User journeys, prototypes and visual systems.', cta: 'Explore UI/UX Design', service: 'UI/UX Design' },
+  { id: 'media', title: 'Digital Media Marketing', text: 'Content and campaigns across social and digital channels that keep your brand visible and bring people back.', cta: 'Explore Digital Media', service: 'Digital Media Marketing' },
+  { id: 'performance', title: 'Performance Marketing', text: 'Performance marketing, acquisition funnels, SEO infrastructure, CRO and analytics. Results that compound.', cta: 'Explore Performance Marketing', service: 'Performance Marketing' },
+  { id: 'graphic', title: 'Graphic Design & Packaging', text: 'Brand graphics, marketing collateral and packaging that look consistent on screen and on the shelf.', cta: 'Explore Graphic Design', service: 'Graphic Design & Packaging' },
+  { id: 'automation', title: 'Automation Tools & Agents', text: 'API systems, automation layers, workflow orchestration, data pipelines and intelligent integrations across your stack.', cta: 'Explore Automation', service: 'Automation Tools & Agents' },
+]
+
 /** Delivered projects. Video and poster are public/work/<slug>.mp4 and .webp (16:9). */
 export const projects = [
   {

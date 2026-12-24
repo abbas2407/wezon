@@ -103,9 +103,7 @@ export class ParticleEngine {
   private cache = new Map<string, Shape>()
   private shape!: Shape
   private index = 0
-  private variant = 0
   private progress = 0
-  private sinceChange = 0
   private time = 0
   private raf = 0
   private last = 0
@@ -214,7 +212,6 @@ export class ParticleEngine {
     this.lines.geometry.setAttribute('position', new THREE.Float32BufferAttribute(shape.lines, 3))
     this.lineMat.opacity = 0
     this.progress = this.reduced ? 1 : 0
-    this.sinceChange = 0
   }
 
   /** Freeze the current in-between positions as the new start, so nothing resets. */
@@ -247,7 +244,6 @@ export class ParticleEngine {
     if (index === this.index) return
     this.capture()
     this.index = index
-    this.variant = 0
     this.setTarget(this.get(index, 0))
     this.start()
   }
@@ -298,12 +294,6 @@ export class ParticleEngine {
     this.last = now
     if (!this.reduced) this.time += dt
     this.progress = Math.min(1, this.progress + dt / DURATION)
-    this.sinceChange += dt
-    // Mobile interface rearranges; the design waves settle into a layout.
-    if (!this.reduced && (this.index === 2 || this.index === 3) && this.sinceChange > 3.6) {
-      this.capture()
-      this.setTarget(this.get(this.index, ++this.variant))
-    }
     this.render()
     if (this.visible && !document.hidden && !(this.reduced && this.progress >= 1)) this.raf = requestAnimationFrame(this.tick)
   }

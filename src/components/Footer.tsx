@@ -1,6 +1,15 @@
 import { brand } from '../config/brand'
-import { nav, showcases } from '../config/content'
-import { openContact, openModal, Reveal, scrollToId, useInView, Wordmark } from '../lib/ui'
+import { allServices, nav, serviceCards } from '../config/content'
+import { openContact, openModal, Reveal, scrollToId, SERVICE_EVENT, useInView, Wordmark } from '../lib/ui'
+
+// a real link for search engines and new tabs; a plain click scrolls there and opens the row
+function openService(e: React.MouseEvent, id: string) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  e.preventDefault()
+  window.history.replaceState(null, '', `#service-${id}`)
+  const from = e.detail > 0 ? { x: e.clientX, y: e.clientY } : undefined
+  window.dispatchEvent(new CustomEvent(SERVICE_EVENT, { detail: { id, from } }))
+}
 
 export default function Footer() {
   const giant = useInView<HTMLDivElement>(0.05)
@@ -20,15 +29,11 @@ export default function Footer() {
           <Social />
         </Reveal>
         <Reveal delay={0.08}>
-          <h4>Pages</h4>
+          <h2>Pages</h2>
           <ul>{nav.slice(0, 5).map((n) => <li key={n.id}><button onClick={() => scrollToId(n.id)}>{n.label}</button></li>)}</ul>
         </Reveal>
         <Reveal delay={0.16}>
-          <h4>Services</h4>
-          <ul>{showcases.map((s) => <li key={s.id}><button onClick={() => openContact(s.service)}>{s.tab}</button></li>)}</ul>
-        </Reveal>
-        <Reveal delay={0.24}>
-          <h4>Contact</h4>
+          <h2>Contact</h2>
           <ul>
             <li><button onClick={() => openContact()}>Contact us</button></li>
             <li><a href={`mailto:${brand.email}`}>{brand.email}</a></li>
@@ -39,6 +44,15 @@ export default function Footer() {
           </ul>
         </Reveal>
       </div>
+      <Reveal className="wrap all-services">
+        <h2>Our services</h2>
+        <nav aria-label="Our services">
+          {allServices.map((name) => {
+            const id = serviceCards.find((c) => c.service === name)!.id
+            return <a key={name} href={`#service-${id}`} onClick={(e) => openService(e, id)}>{name}</a>
+          })}
+        </nav>
+      </Reveal>
       <div className="wrap footer-bottom">
         <span>© {new Date().getFullYear()} {brand.name}. {brand.tagline}.</span>
         <Social />

@@ -34,6 +34,11 @@ export function lockScroll(locked: boolean) {
   document.documentElement.classList.toggle('locked', locked)
 }
 
+export function scrollToY(y: number) {
+  if (lenis) lenis.scrollTo(y, { duration: 1.3 })
+  else window.scrollTo({ top: y, behavior: 'auto' })
+}
+
 export function scrollToId(id: string) {
   const el = document.getElementById(id)
   if (!el) return
@@ -120,3 +125,6 @@ export function Wordmark({ className = '' }: { className?: string }) {
     </span>
   )
 }
+
+/** Sent by a service link so the services list can open that row. */
+export const SERVICE_EVENT = 'wezon:service'
